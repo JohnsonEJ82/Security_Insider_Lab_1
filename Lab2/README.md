@@ -1,5 +1,7 @@
 # Lab 2 — Machine Learning for Network Attack Detection
 
+Setup, requirements and troubleshooting: see the [main README](../README.md).
+
 Security Insider Lab I, Uni Passau, group G8. Tasks 3 and 4 on the CIC-IDS2017 Friday DDoS file (`Friday-WorkingHours-Afternoon-DDos.csv`, 225,745 flows).
 
 Specs: [lab-2.pptx](lab-2.pptx), [Task3.png](Task3.png), [Task4.png](Task4.png).

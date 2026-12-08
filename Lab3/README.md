@@ -1,5 +1,7 @@
 # Lab 3 — Training ML and DL models for DDoS detection
 
+Setup, requirements and troubleshooting: see the [main README](../README.md).
+
 Security Insider Lab I, group G8.
 
 - **Tasks 1–3:** train five classical classifiers (Gaussian NB, Logistic Regression, KNN, Random Forest, XGBoost) and three neural networks (MLP, LSTM, 1D-CNN, PyTorch) on the CIC-IDS2017 Friday DDoS flow file, then compare all eight models (metric tables, ROC curves, confusion matrices, training curves).

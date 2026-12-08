@@ -1,5 +1,7 @@
 # Lab 4: DDoS defense with eBPF/XDP (in-kernel detection and filtering)
 
+Setup, requirements and troubleshooting: see the [main README](../README.md).
+
 Group G8. One XDP program (`xdp/lab4_xdp.bpf.c`) captures packets, computes flow features, classifies each flow with a Decision Tree and/or XGBoost (trees stored in BPF maps) and drops the source of a Malicious flow. User space only trains offline, loads the model, configures the program and displays results. Spec: `Lab-4.pptx`. Design details: `REALTIME.md`.
 
 ## Architecture
