@@ -64,7 +64,7 @@ In a reflection attack, a third-party server delivers the traffic: the attacker 
 
 \subsection{Scale and Trends}
 
-DDoS attacks have grown quickly. Cloudflare reports about 47.1 million attacks in 2025, an increase of 121\,\% over 2024, with telecommunications providers and ISPs as the main targets~\cite{thn_aisuru,fastnetmon,cyberinsider}. A single attack in late 2025 reached 31.4 Tbit/s but lasted only 35 seconds and was mitigated automatically~\cite{thn_aisuru}. Such short, extreme bursts are hard to handle by hand, which is why detection is automated (Chapter~\ref{chap:ml}).
+DDoS attacks have grown quickly. Cloudflare reports about 47.1 million attacks in 2025, an increase of 121\,\% over 2024, with the telecommunications, service-provider and carrier industry as the most attacked~\cite{cf_q4}. A single attack in late 2025 reached 31.4 Tbit/s but lasted only 35 seconds and was detected and mitigated automatically~\cite{cf_q4}. Such short, extreme bursts are hard to handle by hand, which is why detection is automated (Chapter~\ref{chap:ml}).
 
 \section{Infrastructure Security against DDoS}\label{sec:infra}
 
@@ -105,11 +105,11 @@ Table~\ref{tab:tools} lists five attack tools and threats from older to newer. T
 		\toprule
 		Tool & What it is & Why it matters \\
 		\midrule
-		LOIC (Low Orbit Ion Cannon) & Open-source flooding tool with a GUI that sends TCP, UDP or HTTP floods~\cite{loic}. Known from Anonymous campaigns around 2010. & Very easy to use, but it does not hide the user's address, so participants could be traced. \\
+		LOIC (Low Orbit Ion Cannon) & Freely available flooding tool with a point-and-click GUI that sends TCP, UDP or HTTP floods~\cite{cf_loic}. Used by Anonymous supporters since 2008. & Very easy to use, but it cannot be used through a proxy, so participants' addresses are visible and several countries have prosecuted users~\cite{cf_loic}. \\
 		Slowloris & Opens many connections to a web server and sends HTTP headers extremely slowly, so that the server's connections stay occupied~\cite{slowloris}. & Needs very little bandwidth; a good example of an application-layer attack. \\
 		hping3 & Command-line tool that crafts custom TCP, UDP and ICMP packets, including SYN floods and spoofed addresses~\cite{hping}. & Also a legitimate test tool for firewalls, so it is dual-use. \\
 		Mirai & IoT botnet malware from 2016 that logs into devices with default passwords and turns them into bots~\cite{mirai}. Its source code was published, so many variants exist. & Its attack on the DNS provider Dyn in 2016 disrupted many well-known sites; it still shapes botnets today. \\
-		Aisuru / Kimwolf & Recent botnets built from compromised IoT devices and, in the case of Kimwolf, mostly off-brand Android TV boxes, with an estimated one to several million devices~\cite{thn_aisuru,cyberinsider}. & Responsible for the record attacks of 2025 (29.7 and 31.4 Tbit/s~\cite{cf_q3,thn_aisuru}); the most relevant current example. \\
+		Aisuru / Kimwolf & Recent botnets built from compromised devices, primarily Android TVs, with an estimated one to four million infected hosts~\cite{cf_q3,cf_q4}. & Aisuru set a record of 29.7 Tbit/s in 2025~\cite{cf_q3}; Aisuru-Kimwolf then ran a December campaign of up to 24 Tbit/s, weeks after a 31.4 Tbit/s record~\cite{cf_q4}. The most relevant current example. \\
 		\bottomrule
 	\end{tabularx}
 	\caption{Five attack tools and threats.}
@@ -124,7 +124,7 @@ We selected two defenses that work at very different places: Cloudflare, which d
 
 \subsection{Cloudflare}
 
-Cloudflare is a content delivery network that sits between its customers' servers and the Internet. Traffic for a protected site reaches the nearest Cloudflare data center through BGP anycast, so an attack is split over many locations instead of hitting one~\cite{cf_dosd}. In each data center, XDP programs called L4Drop first apply the rules of known attacks and send traffic samples to a detection service named \texttt{dosd}. When \texttt{dosd} recognizes an attack, it creates a mitigation rule, which, according to Cloudflare, takes seconds and not minutes~\cite{itbrief_ebpf}. A second system, Gatebot, watches for attacks across the whole network, and HTTP attacks are handled in the web proxy~\cite{cf_dosd}. This is how Cloudflare mitigated the 31.4 Tbit/s attack of 2025 without human intervention~\cite{thn_aisuru}.
+Cloudflare is a content delivery network that sits between its customers' servers and the Internet. Traffic for a protected site reaches the nearest Cloudflare data center through BGP anycast, so an attack is split over many locations instead of hitting one~\cite{cf_dosd}. In each data center, XDP programs called L4Drop first apply the rules of known attacks and send traffic samples to a detection service named \texttt{dosd}. When \texttt{dosd} recognizes an attack, it generates a mitigation rule right at the edge, without waiting for a central decision~\cite{cf_dosd}. A second system, Gatebot, watches for attacks across the whole network, and HTTP attacks are handled in the web proxy~\cite{cf_dosd}. This is how Cloudflare mitigated the 31.4 Tbit/s attack of 2025 without human intervention~\cite{cf_q4}.
 
 The limits are mostly organizational. The customer depends on a third party and its prices, and since traffic passes through the provider, it has to trust it with the data (for HTTPS, the provider typically terminates TLS). Attackers may also bypass the protection by hitting the origin server's real address, if they know it.
 

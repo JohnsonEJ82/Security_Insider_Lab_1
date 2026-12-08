@@ -2,7 +2,7 @@
 
 Security Insider Lab I, group G8. This lab is research and measurement work, so there is no run script.
 
-Task spec: [lab-1.pdf](lab-1.pdf). Report: [G8_Report1_source/thesis.pdf](G8_Report1_source/thesis.pdf). Slides: [Lab1_Security_Insider_Group8_edited.pptx](Lab1_Security_Insider_Group8_edited.pptx).
+Task spec: [lab-1.pdf](lab-1.pdf). Report: [G8.Report1.pdf](G8.Report1.pdf). Slides: [Lab1_Security_Insider_Group8_edited.pptx](Lab1_Security_Insider_Group8_edited.pptx).
 
 ## Topics
 

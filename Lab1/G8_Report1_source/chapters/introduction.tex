@@ -89,20 +89,20 @@ The Facebook outage of 4 October 2021 shows what happens when BGP goes wrong wit
 
 An Internet service provider (ISP), such as Deutsche Telekom or Vodafone, sells Internet access to homes and businesses. An Internet exchange point (IXP) is a different thing: a facility with large switches where many networks, such as ISPs, content providers and clouds, connect to exchange traffic directly. Without an IXP, two networks in the same city might send their traffic through a paid transit provider on a longer path. At an IXP, they connect to the same switch and \emph{peer}, which lowers cost and latency, keeps local traffic local and adds redundancy.
 
-\label{sec:decix}DE-CIX in Frankfurt, Germany's largest IXP, was founded in 1995 by three German ISPs (MAZ, EUnet and XLink), who connected their networks in the back room of an old post office in the Gutleut district to reduce latency and the cost of backhaul~\cite{decix_30years}. As it grew, the switch moved into a data center in the late 1990s, and in 2013 DE-CIX introduced its Apollon platform~\cite{wiki_decix}. Today, DE-CIX runs more than 60 exchanges worldwide, and Frankfurt is the largest, with nearly 1,100 connected networks and about 48 exabytes exchanged in 2025~\cite{hessenschau_decix,techeconomy_decix}. Traffic records follow each other quickly (Table~\ref{tab:decix}); the 21.47 Tbit/s of October 2026 is more than 160\,\% above the level of early 2020~\cite{itbrief_decix}. Since these values change almost monthly, the statistics page on \texttt{de-cix.net} should be checked for the current number.
+\label{sec:decix}DE-CIX in Frankfurt, Germany's largest IXP, was founded in 1995 by three German ISPs (MAZ, EUnet and XLink), who connected their networks in the back room of an old post office in the Gutleut district to reduce latency and the cost of backhaul~\cite{decix_30years}. As it grew, the switch moved into a data center in the late 1990s, and in 2013 DE-CIX introduced its Apollon platform~\cite{decix_apollon}. Today, DE-CIX runs more than 60 exchanges worldwide, and Frankfurt is the largest, with nearly 1,100 connected networks and about 48 exabytes exchanged in 2025~\cite{decix_oct26}. Traffic records follow each other quickly (Table~\ref{tab:decix}); the 21.47 Tbit/s of October 2026 is more than 160\,\% above the level of early 2020~\cite{decix_oct26}. Since these values change almost monthly, the statistics page on \texttt{de-cix.net} should be checked for the current number.
 
 \begin{table}[ht]
 	\centering
 	\small
 	\begin{tabular}{@{}lrl@{}}
 		\toprule
-		Reported & Peak at Frankfurt & Occasion \\
+		Measured & Peak at Frankfurt & Occasion \\
 		\midrule
-		8 July 2026 & 19.636 Tbit/s & football match (Argentina v Egypt) \cite{atv_decix} \\
-		18 September 2026 & 20.02 Tbit/s & Europa League matches, first time above 20 Tbit/s \cite{techeconomy_decix} \\
-		14 October 2026 & 21.47 Tbit/s & new record~\cite{itbrief_decix} \\
+		7 July 2026 & 19.636 Tbit/s & FIFA World Cup match (Argentina v Egypt)~\cite{decix_wm26} \\
+		18 September 2026 & 20.02 Tbit/s & European football, first time above 20 Tbit/s~\cite{decix_sep26,decix_oct26} \\
+		13 October 2026 & 21.47 Tbit/s & UEFA Champions League matches, new record~\cite{decix_oct26} \\
 		\bottomrule
 	\end{tabular}
-	\caption{Recent traffic peaks at DE-CIX Frankfurt as reported in the press.}
+	\caption{Recent traffic peaks at DE-CIX Frankfurt as reported by DE-CIX.}
 	\label{tab:decix}
 \end{table}

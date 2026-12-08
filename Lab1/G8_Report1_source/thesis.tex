@@ -63,9 +63,6 @@ footheight=14pt,
 \setlength{\bibitemsep}{0pt}
 \setlength{\bibnamesep}{0pt}
 \setlength{\bibinitsep}{0pt}
-% Omit titles only for redundant online/news sources while retaining authors,
-% dates, URLs, and citation information.
-\AtEveryBibitem{\ifkeyword{notitle}{\clearfield{title}}{}}
 \setcounter{biburlnumpenalty}{0}
 \setcounter{biburlucpenalty}{0}
 \setcounter{biburllcpenalty}{0}
@@ -105,9 +102,7 @@ footheight=14pt,
 \title{Lab 1: Networking Basics, Monitoring Tools,\\ Network Attacks and Defense, and Machine Learning}
 
 % Author
-\newcommand{\authorA}{Justlyn Kaniyanthara Johnson}
-\newcommand{\authorB}{Aayush Kapoor}
-\author{\authorA \& \authorB}
+\author{Justlyn Kaniyanthara Johnson \& Aayush Kapoor}
 
 % Group and matriculation numbers (used on the title page)
 \newcommand{\groupno}{8}
