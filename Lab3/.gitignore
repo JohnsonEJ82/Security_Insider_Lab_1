@@ -1,0 +1,10 @@
+# outputs/ is deliberately NOT ignored: the report and the deck reuse it.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# LibreOffice lock files
+.~lock.*#
+# Side runs go to their own outputs_*/ folder and are not committed; the single tracked
+# folder is outputs/.
+outputs_*/
